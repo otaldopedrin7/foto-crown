@@ -30,7 +30,7 @@ article { border-bottom:1px solid var(--line); padding:29px 0; gap:25px }
 .title { width:23%; min-width:215px }
 h3 { font-size:1.42rem; font-weight:600; letter-spacing:-.035em }
 article p { flex:1; max-width:530px; color:#c3c6ce; font-size:1rem; line-height:1.54 }
-.links { flex-shrink:0; margin-left:auto; padding-left:3%; gap:22px; font-size:.92rem }
+.links { flex-shrink:0; margin-left:auto; padding-left:3%; gap:17px; font-size:.92rem }
 .demo { background:#efeff1; border-color:#efeff1; color:#101116; font-weight:600 }
 .demo:hover { background:var(--accent); border-color:var(--accent) }
 footer { padding:30px 0 38px }
@@ -63,3 +63,5 @@ footer { padding:30px 0 38px }
   .title span { font-size:.81rem }
   footer { flex-wrap:wrap; gap:7px; font-size:.8rem }
 }
+
+.download { color:#b0b4c0; font-size:.79rem; letter-spacing:.03em }
