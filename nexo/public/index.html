@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexo · Mapa de dependências</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" width="33" height="33" aria-hidden="true"><path d="M6 25V7l20 18V7" stroke="#fc6838" fill="none" stroke-width="4"/><circle cx="6" cy="25" r="4" fill="#fc6838"/><circle cx="26" cy="7" r="4" fill="#fc6838"/></svg>Nexo</div>
+  <span class="sub">Arquitetura Python</span><div class="spacer"></div>
+  <button id="example">Exemplo</button><button id="import">Importar JSON</button>
+</header>
+<main>
+  <div class="title"><div><h1>Mapa de dependências</h1><p id="summary"></p></div>
+    <button id="cycles" class="alert"></button>
+  </div>
+  <section id="incident" hidden><p></p><button id="register">Abrir no Atende</button></section>
+  <section class="workspace">
+    <aside><h2>Módulos</h2>
+      <input id="search" type="search" aria-label="Buscar módulo" placeholder="Buscar módulo…">
+      <div id="modules"></div>
+    </aside>
+    <div class="board">
+      <div class="board-head"><span>Impacto estimado</span><span id="source">Exemplo · nebula</span></div>
+      <div id="map" aria-label="Dependências do módulo em análise"></div>
+      <div class="key"><span>Importação direta</span><span>Dependência indireta</span><span class="risk">Ciclo</span></div>
+    </div>
+    <article id="details"></article>
+  </section>
+  <p class="tip" id="tip"></p>
+</main>
+<dialog><form method="dialog"><h2>Analise um projeto Python</h2>
+  <p>Execute o script na raiz de imports, depois abra o relatório gerado. O visualizador lê o arquivo no navegador.</p>
+  <code>python3 nexo.py src -o mapa.json</code>
+  <p>O relatório inclui nomes de módulos e relações de importação. Não compartilhe nomes internos sem autorização.</p>
+  <input id="file" type="file" accept=".json,application/json" aria-label="Arquivo JSON">
+  <p id="error" role="alert"></p><button>Fechar</button>
+</form></dialog>
+</html>

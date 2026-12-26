@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "modules": {
+    "nebula.api": [
+      "nebula.auth",
+      "nebula.metrics",
+      "nebula.pipeline"
+    ],
+    "nebula.auth": [
+      "nebula.cache",
+      "nebula.config"
+    ],
+    "nebula.cache": [
+      "nebula.storage"
+    ],
+    "nebula.cli": [
+      "nebula.config",
+      "nebula.pipeline"
+    ],
+    "nebula.config": [],
+    "nebula.embedding": [
+      "nebula.cache",
+      "nebula.model"
+    ],
+    "nebula.events": [
+      "nebula.metrics",
+      "nebula.queue"
+    ],
+    "nebula.metrics": [
+      "nebula.storage"
+    ],
+    "nebula.model": [
+      "nebula.config"
+    ],
+    "nebula.pipeline": [
+      "nebula.embedding",
+      "nebula.events",
+      "nebula.queue"
+    ],
+    "nebula.queue": [
+      "nebula.config",
+      "nebula.events"
+    ],
+    "nebula.storage": [
+      "nebula.config"
+    ],
+    "nebula.worker": [
+      "nebula.events",
+      "nebula.pipeline"
+    ]
+  },
+  "cycles": [
+    [
+      "nebula.events",
+      "nebula.queue"
+    ]
+  ],
+  "warnings": []
+}
