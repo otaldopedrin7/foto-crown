@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulso · Detecção de anomalias</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+<header><div class="wrap flex">
+  <div class="brand"><svg width="37" height="34" viewBox="0 0 38 34" aria-hidden="true"><path d="M1 17h9l5-13 7 26 5-13h10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/></svg>Pulso</div>
+  <span class="context">Observabilidade</span><div class="spacer"></div>
+  <button id="import">Importar CSV</button><button class="bright" id="export">Exportar<span> análise</span></button>
+</div></header>
+<main class="wrap">
+  <div class="intro flex"><div><h1>Saúde do serviço</h1><p id="subtitle">Telemetria simulada · Amostragem a cada minuto</p></div>
+  <label>Cenário<select id="scenario"><option value="api">Instabilidade da API</option><option value="cpu">Sobrecarga de CPU</option><option value="normal">Operação normal</option><option value="upload" hidden>CSV importado</option></select></label></div>
+  <div class="work">
+    <section class="plot panel">
+      <div class="cards" id="metrics"></div>
+      <div class="legend flex"><span id="legend">Latência p95</span><span class="orange">Ponto atípico</span></div>
+      <div class="chart" id="chart"></div>
+      <div class="seek"><label for="position" id="at">Minuto</label><input type="range" id="position" min="0" value="0" aria-label="Inspecionar amostra"><span id="score"></span></div>
+    </section>
+    <aside class="panel">
+      <div class="section-title flex"><h2>Detector</h2><span class="tag">Isolation Forest</span></div>
+      <p>O modelo aprende o padrão das primeiras 64 amostras e avalia as seguintes.</p>
+      <label for="limit" class="flex">Limiar de anomalia<output id="value"></output></label>
+      <input type="range" min="45" max="85" value="65" id="limit">
+      <div class="flex bounds"><span>Mais sensível</span><span>Mais seletivo</span></div>
+      <div class="numbers"><div><strong id="n"></strong>Observações</div><div class="orange"><strong id="alerts"></strong>Atípicas</div></div>
+      <p class="caption">Uma pontuação alta indica que a amostra é fácil de isolar. O resultado depende da referência escolhida.</p>
+      <button id="inspect" hidden>Investigar no Nexo</button>
+    </aside>
+  </div>
+  <section class="panel log"><div class="section-title flex"><h2>Janelas de anomalia</h2><span id="windows"></span></div>
+    <div id="list"></div></section>
+  <footer>Processamento local · Dados restritos a este navegador · <a href="./exemplo.csv" download>Baixar CSV de exemplo</a></footer>
+</main>
+<dialog><form method="dialog"><h2>Importar telemetria</h2><p>CSV numérico com 66 a 5.000 linhas, em ordem crescente de minuto. Use ponto decimal e este cabeçalho.</p>
+<code>minuto,p95_ms,erros_pct,cpu_pct</code><p>Reserve as primeiras 64 medições como referência normal. O arquivo fica no navegador.</p>
+<a href="./exemplo.csv" download>Baixar exemplo</a><input id="file" type="file" accept=".csv,text/csv" aria-label="Escolha um CSV"><p id="error" role="alert"></p><button>Fechar</button></form></dialog>
+</html>

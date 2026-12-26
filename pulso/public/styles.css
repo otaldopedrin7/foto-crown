@@ -1,0 +1,94 @@
+#inspect { margin-top:16px; width:100%; background:#193b34; border-color:#295c51; color:#87fcdc }
+#inspect:hover { background:#244a43 }
+:root { color-scheme:dark; font:16px/1.5 system-ui,sans-serif; color:#ecf2f3; background:#0b0f12; --line:#293137; --accent:#56e4c0; --muted:#a0adb5; --warn:#ffac74 }
+* { box-sizing:border-box }
+body,h1,h2,p { margin:0 }
+.wrap { width:min(1220px,92%); margin:auto }
+header { border-bottom:1px solid var(--line); background:#101518 }
+.flex,.brand,.cards,.numbers,.seek,.row { display:flex; align-items:center; gap:12px }
+header>div { height:76px }
+.brand { font-size:1.48rem; font-weight:720; letter-spacing:-.05em; gap:8px }
+.brand svg, a,output,.tag { color:var(--accent) }
+.context { border-left:1px solid #3e484d; padding-left:20px; margin-left:10px; color:var(--muted); font-size:.9rem }
+.spacer { flex:1 }
+button,select,input { color:inherit; font:inherit }
+button,select { cursor:pointer; font-size:.9rem; font-weight:550; border:1px solid #364148; background:#161d21; border-radius:8px; padding:10px 15px }
+button:hover,select:hover { background:#232e34 }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+button.bright { background:var(--accent); color:#052e24; border-color:transparent }
+button.bright:hover { background:#83fbd9 }
+.intro { margin:38px 0 28px; justify-content:space-between; align-items:flex-end }
+h1 { font-size:clamp(1.7rem,3.1vw,2.32rem); letter-spacing:-.045em; line-height:1.2 }
+h2 { font-size:1.1rem; letter-spacing:-.02em }
+p,footer { color:var(--muted); font-size:.92rem; margin:8px 0 }
+label { color:#c3cdd2; font-size:.87rem }
+select { appearance:none; margin-left:14px; background:#151c20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23d2dbe0' stroke-width='1.6'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 13px center; padding-right:42px; color:#ecf2f3 }
+.work { display:grid; grid-template-columns:minmax(0,1fr) 314px; gap:18px }
+.panel,dialog { background:#12181c; border:1px solid var(--line); border-radius:15px; padding:23px }
+.plot { padding:0; overflow:hidden }
+.cards { gap:0 }
+.cards button { text-align:left; flex:1; border:0; border-radius:0; border-bottom:1px solid var(--line); background:transparent; color:var(--muted); padding:22px 24px 18px; font-weight:450 }
+.cards button+button { border-left:1px solid var(--line) }
+.cards button[aria-pressed=true] { background:linear-gradient(#19312e55,#11252177); box-shadow:inset 0 -2px var(--accent); color:var(--accent) }
+.cards button:hover { background:#1a2729 }
+strong,.seek,output,.row,.tag { font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-variant-numeric:tabular-nums }
+.cards strong,.numbers strong { display:block; font-size:1.65rem; font-weight:550; margin-top:7px; line-height:1.3; letter-spacing:-.045em; color:#f1f6f7 }
+.cards small { font-size:.85rem; margin-left:4px; letter-spacing:0; color:#b2c0c6 }
+.legend { margin:23px 26px 2px; gap:20px; color:#c8d2d9; font-size:.8rem }
+.legend span:before { content:""; display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--accent); margin-right:7px }
+.legend .orange:before { background:var(--warn) }
+.orange,.numbers .orange strong,#error { color:var(--warn) }
+.chart { height:260px; margin:0 12px; cursor:crosshair; user-select:none; touch-action:pan-y }
+.chart svg { width:100%; height:100%; overflow:visible }
+.chart text { fill:#91a1a9; font:12px ui-monospace,monospace }
+.seek { padding:12px 24px 20px; font-size:.82rem; color:#b5c3cd; justify-content:space-between }
+.seek input { flex:1; min-width:30px }
+input[type=range] { display:block; width:100%; accent-color:var(--accent); cursor:pointer; margin:0 }
+.section-title,.bounds,aside label { justify-content:space-between }
+.tag { padding:4px 8px; background:#112f29; font-size:.75rem; border-radius:5px }
+aside p { margin:18px 0 25px }
+aside label { margin-bottom:12px }
+output { font-size:1.1rem }
+.bounds,.caption,footer,.numbers { font-size:.8rem; color:var(--muted); margin:7px 0 0 }
+.numbers { margin-top:23px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:20px 0; gap:0 }
+.numbers>div { width:50% }
+.numbers>div+div { border-left:1px solid var(--line); padding-left:20px }
+.numbers strong { margin:0 }
+.caption { margin-top:20px }
+.log { margin-top:18px }
+.log .section-title { margin-bottom:15px }
+#windows { color:var(--muted); font-size:.85rem }
+.row { border:0; border-radius:0; width:100%; border-top:1px solid var(--line); background:none; font-weight:400; padding:14px 6px; justify-content:space-between; text-align:left; color:#becad1; font-size:.85rem }
+.row:hover,.row[aria-pressed=true] { background:#1b2428 }
+.row span:first-child { color:#edf8fa; min-width:125px }
+.row b { color:var(--warn); font-weight:500 }
+footer { text-align:center; margin:26px 0 40px }
+dialog { max-width:min(94vw,470px) }
+dialog::backdrop { background:#020709b0 }
+dialog input,dialog code { display:block; margin:20px 0; max-width:100%; font-size:.84rem; overflow-wrap:anywhere }
+@media(max-width:980px) {
+  .work { grid-template-columns:1fr }
+  .intro { align-items:flex-start; flex-direction:column }
+  .context { display:none }
+  .row span:nth-child(3) { display:none }
+  .numbers { margin-top:16px; padding:14px 0 }
+}
+@media(max-width:620px) {
+  .wrap { width:93% }
+  .brand { font-size:1.25rem; gap:5px }
+  .brand svg { width:27px }
+  header>div { height:62px; gap:7px!important }
+  header button { padding:8px 9px; font-size:.793rem }
+  header button span, .row span:nth-child(2),.row span:nth-child(4),.row span:nth-child(5) { display:none }
+  .intro { margin:23px 0 18px }
+  .intro p { font-size:.83rem }
+  .panel:not(.plot) { padding:16px }
+  .cards button { padding:16px 9px; font-size:.78rem; white-space:nowrap }
+  .cards strong { font-size:1.15rem }
+  .cards small { font-size:.72rem }
+  .chart { margin:0 4px; height:215px }
+  .seek { padding:10px 12px 16px; gap:7px }
+  .legend { margin:17px 14px 0 }
+  .log .section-title { flex-wrap:wrap; gap:3px }
+  .row { font-size:.79rem }
+}

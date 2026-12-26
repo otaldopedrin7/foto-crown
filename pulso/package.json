@@ -1,0 +1,9 @@
+{
+  "name": "pulso-observabilidade",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Detecção reproduzível de anomalias multivariadas na CLI e no navegador.",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test tests/*.test.js", "demo": "node cli.js --demo" }
+}
