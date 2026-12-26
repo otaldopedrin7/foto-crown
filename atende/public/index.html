@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR" data-mode="demo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Atende · Fila de incidentes</title>
+  <link rel="icon" href="./logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#title">Ir para os chamados</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Menu lateral">
+      <div class="brand"><img src="./logo.svg" width="37" height="37" alt="">Atende<button type="button" class="icon-btn mobile" data-action="menu" data-icon="close" aria-label="Fechar menu"></button></div>
+      <nav id="navigation" aria-label="Listas de chamados"></nav>
+      <div class="side-bottom">
+        <button class="nav-link" type="button" data-action="help"><span data-icon="help"></span>Ajuda e atalhos</button>
+        <button class="nav-link" type="button" data-action="reset" id="reset"><span data-icon="undo"></span>Restaurar demo</button>
+        <button class="agent" type="button" id="agent" data-action="agent" aria-label="Trocar atendente"></button>
+      </div>
+    </aside>
+    <div class="shade" data-action="menu" hidden></div>
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn" data-action="menu" aria-label="Alternar menu" aria-controls="sidebar" id="menu"><span data-icon="panel" class="desktop"></span><span data-icon="menu" class="mobile"></span></button>
+        <div class="crumbs desktop"><span>Operação</span><span data-icon="right"></span><strong id="crumb">Visão geral</strong></div>
+        <div class="mobile brand"><img src="./logo.svg" width="30" height="30" alt="">Atende</div>
+        <div class="spacer"></div>
+        <button id="mode" class="mode" data-action="help" type="button">Demonstração</button>
+        <button class="icon-btn" type="button" data-action="activity" data-icon="bell" aria-label="Atividade recente" title="Atividade recente"></button>
+      </header>
+      <main id="main">
+        <div class="page-title"><h1 id="title" tabindex="-1">Fila de incidentes</h1>
+          <button class="primary" type="button" data-action="new" aria-label="Novo chamado"><span data-icon="plus"></span><span>Novo<span class="more"> chamado</span></span></button>
+        </div>
+        <section id="metrics" class="metrics" aria-label="Resumo dos chamados por status"></section>
+        <section class="queue" aria-label="Lista de chamados">
+          <div class="toolbar">
+            <label class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Buscar incidente…" aria-label="Buscar por assunto, serviço ou número" autocomplete="off"><kbd>/</kbd></label>
+            <div class="spacer"></div>
+            <button type="button" class="secondary" data-action="filter" id="filter" aria-label="Filtros"><span data-icon="filter"></span><span class="more">Filtros</span><span id="filter-count" hidden></span></button>
+            <div class="sort">
+              <button type="button" class="secondary" data-action="sort" id="sort" aria-expanded="false" aria-label="Ordenar chamados"><span data-icon="sort"></span><span id="sort-label" class="more">Mais recentes</span><span data-icon="chevron" class="more"></span></button>
+              <div class="sort-options" id="sort-options" hidden></div>
+            </div>
+          </div>
+          <div id="chips" class="chips" hidden></div>
+          <div id="rows" aria-live="polite" aria-busy="true"><p class="loading">Carregando chamados…</p></div>
+          <footer id="pagination" class="pagination"></footer>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
